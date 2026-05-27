@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import nosotrosImg from '../assets/images/nosotros.jpg';
+---
+
+<section id="nosotros" class="section-padding bg-cream">
+  <div class="section-container max-w-screen-xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+
+    <!-- Image -->
+    <div class="aspect-square overflow-hidden rounded-[3rem]">
+      <Image
+        src={nosotrosImg}
+        alt="El equipo de Casa Lena"
+        loading="lazy"
+        widht="600"
+        height="600"
+        class="w-full h-full object-cover object-bottom img-hover"
+      />
+    </div>
+
+    <!-- Text -->
+    <div class="fade-in flex flex-col gap-6">
+      <span class="text-xs uppercase tracking-[0.35em] text-primary font-medium" style="margin-bottom: 1.5rem;">
+        Nuestra historia
+      </span>
+
+      <h2
+        class="heading-lg text-charcoal"
+        style="font-family: 'Playfair Display', Georgia, serif; margin-bottom: 1.5rem;"
+      >
+        Un espacio donde el café se convierte en ritual
+      </h2>
+
+      <div class="flex flex-col gap-4 text-charcoal/75 body-lg leading-relaxed">
+        <p>
+          Casa Lena nació del amor por el buen café y la pastelería de autor. Cada mañana abrimos las
+          puertas con el café molido, los éclairs en el horno y la dedicación de quienes creen que los
+          detalles hacen la diferencia.
+        </p>
+        <p>
+          Una propuesta que fusiona la tradición de la <em>pâtisserie</em> francesa con la calidez de
+          San Juan. Porque lo artesanal, cuando está bien hecho, se nota en cada bocado.
+        </p>
+      </div>
+
+      <div class="flex gap-8 pt-4 border-t border-cream-alt">
+        <div style="margin-top: 2.5rem;">
+          <p class="text-xs uppercase tracking-wider text-muted mt-1">Hecho con</p>
+          <p class="text-2xl font-serif font-medium text-charcoal" style="font-family: 'Playfair Display', Georgia, serif;">Amor</p>
+        </div>
+        <div style="margin-top: 2.5rem;">
+          <p class="text-2xl font-serif font-medium text-charcoal" style="font-family: 'Playfair Display', Georgia, serif;">Cada día</p>
+          <p class="text-xs uppercase tracking-wider text-muted mt-1">Elaboración artesanal</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>

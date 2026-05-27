@@ -1,0 +1,151 @@
+---
+const BASE = import.meta.env.BASE_URL;
+
+const navLinks = [
+  { href: `${BASE}#nosotros`, label: 'Nosotros' },
+  { href: `${BASE}#especialidades`, label: 'Especialidades' },
+  { href: `${BASE}#menu`, label: 'Menú' },
+  { href: `${BASE}#ubicacion`, label: 'Ubicación' },
+];
+---
+
+<header id="main-nav" class="fixed top-0 inset-x-0 scrolled" style="z-index: 70;">
+  <nav id="nav-inner" class="flex items-center justify-between">
+    <!-- Logo -->
+    <a href={BASE} aria-label="Casa Lena — Inicio" class="flex-shrink-0">
+      <img
+        src={`${BASE}/logo.svg`}
+        alt="Casa Lena"
+        class="nav-logo h-20 w-auto"
+        width="15"
+        height="10"
+      />
+    </a>
+
+    <!-- Right group: links + hamburger -->
+    <div class="flex items-center gap-8">
+      <!-- Links desktop -->
+      <ul class="hidden md:flex gap-8 items-center">
+        {navLinks.map(link => (
+          <li>
+            <a
+              href={link.href}
+              class="nav-link text-sm uppercase tracking-widest font-medium hover:opacity-60 transition-opacity duration-200"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <!-- Hamburger (mobile) -->
+      <button
+        id="menu-toggle"
+        class="nav-cta md:hidden p-2"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+      >
+        <svg id="icon-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+        <svg id="icon-close" class="hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- Mobile menu — full-screen overlay -->
+<div
+  id="mobile-menu"
+  class="md:hidden flex-col items-center justify-center gap-8"
+  style="position: fixed; inset: 0; z-index: 60; background-color: color-mix(in srgb, #FAF6F0 90%, transparent); backdrop-filter: blur(20px);"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Menú móvil"
+>
+  {navLinks.map(link => (
+    <a
+      href={link.href}
+      class="mobile-nav-link text-charcoal text-2xl uppercase tracking-widest font-medium hover:text-primary transition-colors duration-200 text-center"
+    >
+      {link.label}
+    </a>
+  ))}
+
+  <!-- Decorative line -->
+  <span class="rounded-full" style="display: block; width: 80px; height: 3px; background-color: var(--color-primary); margin-top: 1rem;"></span>
+</div>
+
+<style>
+  #nav-inner {
+    padding: 0 16px;
+  }
+
+  @media (max-width: 767px) {
+    #main-nav {
+      box-shadow: 0 2px 12px rgba(55, 55, 55, 0.1);
+    }
+  }
+
+  @media (min-width: 768px) {
+    #nav-inner {
+      margin: 0 144px;
+    }
+    #mobile-menu {
+      display: none !important;
+    }
+  }
+
+  /* Animación del menú mobile — sobrescribe display:none de global.css */
+  #mobile-menu {
+    display: flex !important;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+  }
+
+  #mobile-menu.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  function openMenu() {
+    mobileMenu?.classList.add('open');
+    toggle?.setAttribute('aria-expanded', 'true');
+    iconOpen?.classList.add('hidden');
+    iconClose?.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMenu() {
+    mobileMenu?.classList.remove('open');
+    toggle?.setAttribute('aria-expanded', 'false');
+    iconOpen?.classList.remove('hidden');
+    iconClose?.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
+  toggle?.addEventListener('click', () => {
+    mobileMenu?.classList.contains('open') ? closeMenu() : openMenu();
+  });
+
+  mobileMenu?.querySelectorAll('.mobile-nav-link').forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
+</script>

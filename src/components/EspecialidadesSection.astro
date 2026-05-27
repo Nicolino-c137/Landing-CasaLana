@@ -1,0 +1,303 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { especialidades } from '../data/especialidades';
+
+const imageModules = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/images/especialidades*.jpg',
+  { eager: true }
+);
+
+const sortedImages = Object.entries(imageModules)
+  .sort(([a], [b]) => {
+    const numA = parseInt(a.match(/especialidades(\d+)\.jpg/)?.[1] ?? '0');
+    const numB = parseInt(b.match(/especialidades(\d+)\.jpg/)?.[1] ?? '0');
+    return numA - numB;
+  })
+  .map(([, mod]) => mod.default);
+
+const items = especialidades.map((esp, i) => ({
+  ...esp,
+  image: sortedImages[i],
+}));
+---
+
+<section id="especialidades" class="section-padding bg-cream-alt">
+  <div class="max-w-screen-xl mx-auto px-4 md:px-8 section-container">
+
+    <!-- Header -->
+    <div class="fade-in text-center mb-16 flex flex-col items-center gap-3">
+      <span class="text-xs uppercase tracking-[0.35em] text-primary font-medium" style="margin-bottom: 1.5rem;">
+        Nuestras Creaciones
+      </span>
+      <h2
+        class="heading-lg text-charcoal"
+        style="font-family: 'Playfair Display', Georgia, serif; margin-bottom: 1.5rem;"
+      >
+        Algo de lo que hacemos
+      </h2>
+      <p class="text-charcoal/60 max-w-md body-lg" style="margin-bottom: 1.5rem;">
+        Elaboradas a diario con ingredientes seleccionados. La dedicación es siempre la misma.
+      </p>
+    </div>
+
+    <!-- Carousel -->
+    <div class="fade-in">
+      <div
+        id="esp-track"
+        class="flex gap-5 overflow-x-auto pb-4"
+        style="scrollbar-width: none; -ms-overflow-style: none; margin-bottom: 1.5rem;"
+      >
+        {items.map((item, i) => (
+          <article
+            data-card={i}
+            class="flex-none"
+          >
+            <div class="group relative bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1 flex flex-col h-full">
+              <div class="aspect-[4/5] overflow-hidden relative w-full bg-cream-alt">
+                {item.image ? (
+                  <Image
+                    src={item.image}
+                    alt={item.nombre}
+                    loading="lazy"
+                    width={1000}
+                    height={1500}
+                    class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                  />
+                ) : (
+                  <div class="w-full h-full bg-cream-alt flex items-center justify-center">
+                    <span class="text-muted text-xs">Sin imagen</span>
+                  </div>
+                )}
+                <div class="absolute inset-0 bg-white/0 group-hover:bg-white/10 transition-colors duration-300"></div>
+              </div>
+              <div class="px-3 py-4 text-center border-t-4 border-cream-alt group-hover:border-primary transition-colors duration-300 grow flex flex-col justify-center bg-white" style="padding: 24px;">
+                <h3 class="text-base font-bold text-charcoal group-hover:text-primary transition-colors leading-snug" style="font-size: 1.2rem;">
+                  {item.nombre}
+                </h3>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Dots -->
+      <div id="esp-dots" class="flex justify-center items-center gap-2 mt-6">
+        {items.map((_, i) => (
+          <button
+            data-dot={i}
+            aria-label={`Ir a especialidad ${i + 1}`}
+            class="esp-dot h-2 rounded-full"
+            style={i === 0
+              ? 'width:20px; background-color:#373737;'
+              : 'width:8px; background-color:rgba(55,55,55,0.25);'}
+          />
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  #esp-track::-webkit-scrollbar { display: none; }
+
+  .esp-dot {
+    transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                background-color 0.35s ease;
+  }
+
+  #esp-track {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #esp-track article {
+    width: 100%;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  @media (min-width: 640px) {
+    #esp-track article {
+      width: calc((100% - 20px) / 2);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    #esp-track article {
+      width: calc((100% - 40px) / 3);
+    }
+  }
+
+  #esp-track img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    will-change: transform;
+  }
+
+  #esp-track {
+    cursor: grab;
+  }
+  #esp-track:active {
+    cursor: grabbing;
+  }
+</style>
+
+<script>
+  const track = document.getElementById('esp-track') as HTMLElement | null;
+  if (!track) throw new Error();
+
+  const dots = Array.from(
+    document.querySelectorAll<HTMLButtonElement>('#esp-dots [data-dot]')
+  );
+  const originalCards = Array.from(
+    document.querySelectorAll<HTMLElement>('#esp-track [data-card]')
+  );
+  const N = originalCards.length;
+  const GAP = 20; // gap-5
+
+  /* ── Clone setup ─────────────────────────────────────────── */
+  function buildClones(cards: HTMLElement[]): HTMLElement[] {
+    return cards.map(c => {
+      const cl = c.cloneNode(true) as HTMLElement;
+      cl.removeAttribute('data-card');
+      cl.setAttribute('aria-hidden', 'true');
+      cl.querySelectorAll('img').forEach(img => img.setAttribute('loading', 'eager'));
+      return cl;
+    });
+  }
+
+  buildClones(originalCards).forEach(c => track.insertBefore(c, track.firstChild));
+  buildClones(originalCards).forEach(c => track.appendChild(c));
+
+  /* ── Measurements ────────────────────────────────────────── */
+  function getStep(): number {
+    return (originalCards[0]?.getBoundingClientRect().width || 240) + GAP;
+  }
+
+  /* ── Dots ────────────────────────────────────────────────── */
+  function setActiveDot(index: number) {
+    const active = ((index % N) + N) % N;
+    dots.forEach((d, i) => {
+      d.style.width           = i === active ? '20px' : '8px';
+      d.style.backgroundColor = i === active ? '#373737' : 'rgba(55,55,55,0.25)';
+    });
+  }
+
+  /* ── Motor de animación (rAF) ───────────────────────────────
+     Usado por dots Y por el snap post-scroll manual.
+     Garantiza animación idéntica en ambos casos.           ── */
+  let rafId: number | null = null;
+
+  function animateTo(target: number, duration = 380) {
+    if (rafId !== null) cancelAnimationFrame(rafId);
+
+    const from  = track.scrollLeft;
+    const dist  = target - from;
+    if (Math.abs(dist) < 1) { setActiveDot(Math.round((track.scrollLeft - N * getStep()) / getStep())); return; }
+
+    const t0 = performance.now();
+
+    function ease(t: number) { return 1 - Math.pow(1 - t, 3); } // cubic ease-out
+
+    function frame(now: number) {
+      const p = Math.min((now - t0) / duration, 1);
+      track.scrollLeft = from + dist * ease(p);
+
+      if (p < 1) {
+        rafId = requestAnimationFrame(frame);
+      } else {
+        rafId = null;
+        // Teleport circular (instant) al terminar la animación
+        const s   = getStep();
+        const one = N * s;
+        const sl  = track.scrollLeft;
+        if (sl < one)           track.scrollLeft = sl + one;
+        else if (sl >= 2 * one) track.scrollLeft = sl - one;
+        setActiveDot(Math.round((track.scrollLeft - one) / s));
+      }
+    }
+
+    rafId = requestAnimationFrame(frame);
+  }
+
+  /* ── Autoplay ───────────────────────────────────────────── */
+  let autoplayTimer: ReturnType<typeof setInterval> | null = null;
+
+  function startAutoplay() {
+    if (autoplayTimer !== null) clearInterval(autoplayTimer);
+    autoplayTimer = setInterval(() => {
+      const step    = getStep();
+      const one     = N * step;
+      const current = Math.round((track.scrollLeft - one) / step);
+      const next    = ((current + 1) % N + N) % N;
+      let   diff    = next - current;
+      if (diff >  N / 2) diff -= N;
+      if (diff < -N / 2) diff += N;
+      setActiveDot(next);
+      animateTo(track.scrollLeft + diff * step);
+    }, 5000);
+  }
+
+  function stopAutoplay() {
+    if (autoplayTimer !== null) { clearInterval(autoplayTimer); autoplayTimer = null; }
+  }
+
+  track.addEventListener('mouseenter', stopAutoplay);
+  track.addEventListener('mouseleave', startAutoplay);
+  track.addEventListener('touchstart', () => { stopAutoplay(); setTimeout(startAutoplay, 6000); }, { passive: true });
+
+  /* ── Dot clicks ──────────────────────────────────────────── */
+  dots.forEach((dot, i) => {
+    dot.addEventListener('click', () => {
+      const step    = getStep();
+      const one     = N * step;
+      const current = Math.round((track.scrollLeft - one) / step);
+      let   diff    = i - current;
+      if (diff >  N / 2) diff -= N;
+      if (diff < -N / 2) diff += N;
+      setActiveDot(i);
+      animateTo(track.scrollLeft + diff * step);
+      startAutoplay();
+    });
+  });
+
+  /* ── Init ────────────────────────────────────────────────── */
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    track.scrollLeft = N * getStep();
+    setActiveDot(0);
+    startAutoplay();
+  }));
+
+  /* ── Scroll manual: snap suave tras detenerse ────────────── */
+  let settleTimer: ReturnType<typeof setTimeout>;
+
+  track.addEventListener('scroll', () => {
+    if (rafId !== null) return;
+
+    stopAutoplay();
+
+    const step = getStep();
+    const one  = N * step;
+    setActiveDot(Math.round((track.scrollLeft - one) / step));
+
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(() => {
+      const s   = getStep();
+      const one = N * s;
+      const sl  = track.scrollLeft;
+
+      if (sl < one)           track.scrollLeft = sl + one;
+      else if (sl >= 2 * one) track.scrollLeft = sl - one;
+
+      const idx    = Math.round((track.scrollLeft - one) / s);
+      const target = one + idx * s;
+      if (Math.abs(track.scrollLeft - target) > 2) animateTo(target, 300);
+      else setActiveDot(idx);
+
+      startAutoplay();
+    }, 250);
+  }, { passive: true });
+</script>

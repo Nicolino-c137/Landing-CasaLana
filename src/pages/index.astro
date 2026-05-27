@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import HeroSection from '../components/HeroSection.astro';
+import NosotrosSection from '../components/NosotrosSection.astro';
+import EspecialidadesSection from '../components/EspecialidadesSection.astro';
+import MenuSection from '../components/MenuSection.astro';
+import GaleriaSection from '../components/GaleriaSection.astro';
+import UbicacionSection from '../components/UbicacionSection.astro';
+import FooterSection from '../components/FooterSection.astro';
+---
+
+<BaseLayout
+  title="Casa Lena — Coffee & Pâtisserie"
+  description="Café de especialidad y pastelería artesanal en San Juan. Abierto todos los días de 8 a 13 y de 17 a 21 hs."
+>
+  <Nav />
+  <main>
+    <HeroSection />
+    <NosotrosSection />
+    <EspecialidadesSection />
+    <MenuSection />
+    <GaleriaSection />
+    <UbicacionSection />
+  </main>
+  <FooterSection />
+</BaseLayout>
+
+<script>
+  import('../scripts/scroll-animations');
+</script>

@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import fondoImg from '../assets/images/fondo.jpg';
+
+const MENU_URL = `${import.meta.env.BASE_URL}menu`;
+---
+
+<section
+  id="hero"
+  class="relative min-h-svh flex items-center justify-center overflow-hidden"
+  data-nav-color="dark"
+>
+  <!-- Background image -->
+  <Image
+    src={fondoImg}
+    alt="Interior de Casa Lena"
+    loading="eager"
+    widths={[768, 1280, 1920]}
+    sizes="100vw"
+    class="absolute inset-0 w-full h-full object-cover object-bottom"
+  />
+
+  <!-- Overlay -->
+  <div class="absolute inset-0 bg-charcoal/55"></div>
+
+  <!-- Content -->
+  <div class="relative z-10 text-center text-cream px-6 max-w-4xl mx-auto flex flex-col items-center gap-6">
+    <span class="text-xs uppercase tracking-[0.35em] text-gold font-medium" style="margin: 0rem 1.5rem;">
+      Coffee &amp; Pâtisserie · San Juan
+    </span>
+
+    <h1 class="heading-display font-serif" style="font-family: 'Playfair Display', Georgia, serif; margin-bottom: 1.5rem;">
+      Casa Lena
+    </h1>
+
+    <p class="text-cream/80 text-lg md:text-xl font-light tracking-wide" style="margin-bottom: 1.5rem;"> 
+      El placer de lo bien hecho.
+    </p>
+
+    <a
+      href={MENU_URL}
+      class="mt-4 inline-flex items-center gap-2 bg-gold text-charcoal font-medium uppercase tracking-widest text-sm rounded-[20px] hover:bg-gold/90 transition-colors duration-200"
+      style="padding: 12px 32px;"
+    >
+      Ver menú
+    </a>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-cream/40">
+    <span class="text-[10px] uppercase tracking-widest">Scroll</span>
+    <svg width="16" height="24" viewBox="0 0 16 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="1" y="1" width="14" height="22" rx="7" stroke="currentColor" stroke-width="1.5"/>
+      <circle id="scroll-dot" cx="8" cy="7" r="2.5" fill="currentColor"/>
+    </svg>
+  </div>
+</section>
+
+<style>
+  #scroll-dot {
+    animation: scroll-bounce 2s ease-in-out infinite;
+  }
+  @keyframes scroll-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #scroll-dot { animation: none; }
+  }
+</style>

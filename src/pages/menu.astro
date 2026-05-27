@@ -1,0 +1,404 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import FooterSection from '../components/FooterSection.astro';
+---
+
+<BaseLayout
+  title="Menú — Casa Lena Coffee & Pâtisserie"
+  description="Carta completa de Casa Lena: café de especialidad, pastelería artesanal, desayunos, mañanitas y más."
+>
+  <Nav />
+
+  <main class="pt-32 pb-24 bg-cream min-h-screen">
+    <div class="max-w-screen-md mx-auto px-6">
+
+      <!-- Header -->
+      <div class="text-center mb-16 flex flex-col items-center gap-3">
+        <a href={import.meta.env.BASE_URL} class="text-xs uppercase tracking-widest text-muted hover:text-primary transition-colors duration-200 flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"/>
+            <polyline points="12 19 5 12 12 5"/>
+          </svg>
+          Volver al inicio
+        </a>
+        <h1 class="heading-xl text-charcoal mt-4" style="font-family: 'Playfair Display', Georgia, serif;">
+          Nuestra Carta
+        </h1>
+        <p class="text-muted body-lg">Casa Lena · Coffee &amp; Pâtisserie</p>
+      </div>
+
+      <!-- Novedades 2026 -->
+      <section class="mb-16" aria-labelledby="novedades-title">
+        <div class="flex items-center gap-4 mb-8">
+          <h2 id="novedades-title" class="text-xl font-serif text-charcoal" style="font-family: 'Playfair Display', Georgia, serif;">
+            Les Nouveautés de Casa Lena 2026
+          </h2>
+          <div class="flex-1 h-px bg-cream-alt"></div>
+        </div>
+
+        <div class="flex flex-col gap-8">
+          <div class="flex flex-col gap-1">
+            <h3 class="font-medium text-charcoal">Lena Toffee &amp; Nuts</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Cheesecake cremoso veteado con dulce de leche repostero, cubierta con una capa de toffee artesanal elaborado en casa y el crocante perfecto de almendras tostadas. Marida increíble con nuestro Flat White o un doppio.
+            </p>
+          </div>
+          <div class="flex flex-col gap-1">
+            <h3 class="font-medium text-charcoal">Lena Chocolate Fondant</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Cheesecake cremoso de chocolate amargo 70% sobre base artesanal de galleta de cacao. Una textura sedosa y profunda diseñada para los verdaderos amantes del chocolate. Marida increíble con nuestro Cappuccino o un filtrado de la casa.
+            </p>
+          </div>
+          <div class="flex flex-col gap-1">
+            <h3 class="font-medium text-charcoal">Le Collection d'Éclairs Lena <span class="text-xs text-gold font-normal">(x4)</span></h3>
+            <p class="text-sm text-muted leading-relaxed mb-4">
+              Nuestra interpretación de la joya de la pastelería francesa. Finas piezas de masa choux de horneado lento, logrando una corteza ligera y dorada que resguarda un corazón generoso y cremoso. Elaborados artesanalmente cada día en cuatro perfiles de sabor únicos.
+            </p>
+            <ul class="flex flex-col gap-2 pl-4 border-l-2 border-gold/30">
+              <li class="text-sm text-charcoal/80"><span class="font-medium">Eclair Caramelo &amp; Toffee Salé</span></li>
+              <li class="text-sm text-charcoal/80">
+                <span class="font-medium">Eclair Chocolate Intense</span>
+                <p class="text-xs text-muted mt-0.5">Relleno de una crema untuosa de chocolate amargo [70%], logrando un sabor profundo con notas de cacao puro.</p>
+              </li>
+              <li class="text-sm text-charcoal/80">
+                <span class="font-medium">Eclair Pistacho &amp; Chocolate Blanco</span>
+                <p class="text-xs text-muted mt-0.5">Una ganache de chocolate blanco premium infusionada con la intensidad del pistacho tostado.</p>
+              </li>
+              <li class="text-sm text-charcoal/80">
+                <span class="font-medium">Eclair Chocolate Blanco &amp; Naranja</span>
+                <p class="text-xs text-muted mt-0.5">El dulzor sedoso del chocolate blanco se equilibra con la frescura cítrica y el perfume de la cáscara de naranja natural.</p>
+              </li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-1">
+            <h3 class="font-medium text-charcoal">Dúo de Éclairs</h3>
+            <p class="text-sm text-muted">Dos eclair a tu elección.</p>
+          </div>
+          <div class="flex flex-col gap-1">
+            <h3 class="font-medium text-charcoal">Bloom Pancakes</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Tres niveles de pancakes de vainilla extra esponjosos y dorados a la plancha. Coronados con una selección vibrante de frutillas frescas y arándanos de estación, acompañados con el clásico e inconfundible jarabe de maple.
+            </p>
+          </div>
+          <div class="flex flex-col gap-1">
+            <h3 class="font-medium text-charcoal">French Toast <span class="text-xs text-primary font-normal">New</span></h3>
+            <p class="text-sm text-muted">Tostadas francesas con miel, frutas frescas y un toque de azúcar glass.</p>
+          </div>
+          <div class="flex flex-col gap-1">
+            <h3 class="font-medium text-charcoal">Pistachio &amp; Rose Cookie</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Nuestra cookie de chocolate blanco premium, con un corazón untuoso de crema de pistachos tostados y un toque vibrante de frambuesa.
+            </p>
+          </div>
+          <div class="flex flex-col gap-1">
+            <h3 class="font-medium text-charcoal">Beet &amp; Avocado Toast</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Pan de campo tostado con hummus de remolacha, abanico de palta madura, rodajas finas de rabanito y tomates cherry frescos. Terminado con aceite de oliva extra virgen y semillas.
+            </p>
+          </div>
+          <div class="flex flex-col gap-1">
+            <h3 class="font-medium text-charcoal">Nuestros Grand Macarons XL <span class="text-xs text-gold font-normal">(por unidad)</span></h3>
+            <ul class="flex flex-col gap-1 mt-1 pl-4 border-l-2 border-gold/30">
+              <li class="text-sm text-muted">Chocolate Intenso: Ganache amarga 70%</li>
+              <li class="text-sm text-muted">Limón &amp; Amapolas: Crema cítrica vibrante</li>
+              <li class="text-sm text-muted">Frutos Rojos &amp; Choco Blanco</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Coffee -->
+      <section class="mb-16" aria-labelledby="coffee-title">
+        <div class="flex items-center gap-4 mb-8">
+          <h2 id="coffee-title" class="text-xl font-serif text-charcoal" style="font-family: 'Playfair Display', Georgia, serif;">
+            Coffee
+          </h2>
+          <div class="flex-1 h-px bg-cream-alt"></div>
+        </div>
+
+        <!-- Café de especialidad -->
+        <div class="mb-8">
+          <h3 class="text-sm uppercase tracking-widest text-primary font-medium mb-4">Café de especialidad</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {[
+              { name: 'Doppio', desc: 'Espresso doble, intenso y concentrado.' },
+              { name: 'Café Americano', desc: 'Espresso con agua caliente, equilibrado y ligero.' },
+              { name: 'Cappuccino', desc: 'Espresso con leche espumada cremosa.' },
+              { name: 'Flat White', desc: 'Espresso doble con una cantidad justa de leche ligeramente espumada.' },
+              { name: 'Magic', desc: 'Doble ristretto con una cantidad mínima de leche ligeramente espumada.' },
+              { name: 'Latte', desc: 'Espresso con abundante leche suave y espumada.' },
+              { name: 'Iced Latte', desc: 'Personalizalo a tu gusto: clásico o con syrup (avellanas, chocolate, pistacho, canela, frambuesa, caramel, vainilla).' },
+            ].map(item => (
+              <div class="flex flex-col gap-0.5 py-3 border-b border-cream-alt last:border-0">
+                <span class="font-medium text-charcoal text-sm">{item.name}</span>
+                <span class="text-xs text-muted leading-relaxed">{item.desc}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Specialty Lattes -->
+        <div class="mb-8">
+          <h3 class="text-sm uppercase tracking-widest text-primary font-medium mb-4">Specialty Lattes</h3>
+          <div class="flex flex-col gap-4">
+            {[
+              { name: 'Crème Brûlée Latte', desc: 'Latte saborizado con syrup de crème brûlée casero, notas caramelizadas y vainilla tostada.' },
+              { name: 'Dirty Chai', desc: 'Base artesanal de té Chai (canela, jengibre, cardamomo) combinada con doble shot de espresso y leche texturizada.' },
+              { name: 'Orange Latte', desc: 'Doble shot con suavidad del chocolate y notas de naranja. Terminado con ralladura fresca.' },
+              { name: 'Mocha Noir', desc: 'Doble shot de especialidad fundido con chocolate amargo premium y leche texturizada.' },
+            ].map(item => (
+              <div class="flex flex-col gap-0.5 py-3 border-b border-cream-alt last:border-0">
+                <span class="font-medium text-charcoal text-sm">{item.name}</span>
+                <span class="text-xs text-muted leading-relaxed">{item.desc}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Jugos y Tés -->
+        <div class="grid sm:grid-cols-2 gap-8 mb-8">
+          <div>
+            <h3 class="text-sm uppercase tracking-widest text-primary font-medium mb-4">Jugos</h3>
+            <div class="flex flex-col gap-3">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-medium text-charcoal text-sm">Exprimido de Naranja</span>
+                <span class="text-xs text-muted">Jugo 100% natural, exprimido en el momento.</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-medium text-charcoal text-sm">Limonada Rose <span class="text-xs text-primary">(Nuevo)</span></span>
+                <span class="text-xs text-muted">Limonada con frutos rojos.</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-medium text-charcoal text-sm">Smoothie de la casa</span>
+                <span class="text-xs text-muted">Consultá los sabores disponibles.</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-sm uppercase tracking-widest text-primary font-medium mb-4">Té en hebras</h3>
+            <div class="flex flex-col gap-3">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-medium text-charcoal text-sm">Té Blend</span>
+                <span class="text-xs text-muted">Té verde con manzanilla, rosa mosqueta y lavanda.</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-medium text-charcoal text-sm">Té Verde</span>
+                <span class="text-xs text-muted">Corteza de guayaba y manzana verde con manzanilla.</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-medium text-charcoal text-sm">Té Negro</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filtrados -->
+        <div>
+          <h3 class="text-sm uppercase tracking-widest text-primary font-medium mb-4">Filtrados</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {[
+              { name: 'Aeropress', desc: 'Extracción por inmersión y presión. Cuerpo medio, perfil limpio y sabor equilibrado.' },
+              { name: 'Chemex', desc: 'Método filtrado que resalta notas limpias y delicadas. Cuerpo ligero. ≈450 ml (2 tazas).' },
+              { name: 'V60', desc: '≈450 ml (2 tazas).' },
+              { name: 'Prensa Francesa', desc: 'Inmersión total con filtro metálico. Cuerpo intenso, textura envolvente. ≈500 ml (2 tazas).' },
+            ].map(item => (
+              <div class="flex flex-col gap-0.5 py-3 border-b border-cream-alt last:border-0">
+                <span class="font-medium text-charcoal text-sm">{item.name}</span>
+                <span class="text-xs text-muted leading-relaxed">{item.desc}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- Mañanitas -->
+      <section class="mb-16" aria-labelledby="mahanitas-title">
+        <div class="flex items-center gap-4 mb-2">
+          <h2 id="mahanitas-title" class="text-xl font-serif text-charcoal" style="font-family: 'Playfair Display', Georgia, serif;">
+            Mañanitas en Lena
+          </h2>
+          <div class="flex-1 h-px bg-cream-alt"></div>
+        </div>
+        <p class="text-xs text-muted mb-6">Lunes a viernes</p>
+        <div class="flex flex-col gap-4">
+          {[
+            { name: 'Clásico porteño', desc: 'Café a elección + 2 medialunas.' },
+            { name: 'Despertar dulce', desc: 'Café a elección + tostadas con mermelada.' },
+            { name: 'Toque Francés', desc: 'Café a elección + Pain au chocolat.' },
+            { name: 'Brunch Express', desc: 'Café a elección + tostón a elección.' },
+            { name: 'Fresh Morning', desc: 'Café a elección + bowl fresh del día.' },
+            { name: 'Brunch para Dos', desc: '2 cafés + tostón veggie + roll de canela + 2 mini jugos de naranja. Ideal para compartir.' },
+            { name: 'Lena Club', desc: 'Latte + croissant.' },
+            { name: 'Mañanita Bloom', desc: 'Café a elección + Bloom Pancakes.' },
+          ].map(item => (
+            <div class="flex flex-col gap-0.5 py-3 border-b border-cream-alt last:border-0">
+              <span class="font-medium text-charcoal text-sm">{item.name}</span>
+              <span class="text-xs text-muted">{item.desc}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Desayunos -->
+      <section class="mb-16" aria-labelledby="desayunos-title">
+        <div class="flex items-center gap-4 mb-8">
+          <h2 id="desayunos-title" class="text-xl font-serif text-charcoal" style="font-family: 'Playfair Display', Georgia, serif;">
+            Desayunos
+          </h2>
+          <div class="flex-1 h-px bg-cream-alt"></div>
+        </div>
+        <div class="flex flex-col gap-4">
+          <div class="flex flex-col gap-0.5 py-3 border-b border-cream-alt">
+            <span class="font-medium text-charcoal text-sm">Proteico Boost</span>
+            <span class="text-xs text-muted leading-relaxed">Tostadas integrales, huevos revueltos, palta, queso y jugo de naranja. Acompañado de café a elección.</span>
+          </div>
+          <div class="flex flex-col gap-0.5 py-3 border-b border-cream-alt">
+            <span class="font-medium text-charcoal text-sm">Desayuno Americano</span>
+            <span class="text-xs text-muted leading-relaxed">Pan de campo, huevos revueltos, lonjas de jamón y queso, dip de queso crema y frutas frescas. Con café a elección.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Clásicos -->
+      <section class="mb-16" aria-labelledby="clasicos-title">
+        <div class="flex items-center gap-4 mb-8">
+          <h2 id="clasicos-title" class="text-xl font-serif text-charcoal" style="font-family: 'Playfair Display', Georgia, serif;">
+            Clásicos
+          </h2>
+          <div class="flex-1 h-px bg-cream-alt"></div>
+        </div>
+        <div class="flex flex-col gap-4">
+          {[
+            { name: 'Croque Maison', desc: 'Tostada de jamón y queso con pan dorado y crujiente, bechamel casera y miel.' },
+            { name: 'Medialuna', desc: '' },
+            { name: 'Tostadas Dulces', desc: 'Pan de molde vegano con queso crema y mermelada casera.' },
+            { name: 'Bowls Fresh', desc: 'Variedad de bowls con frutas frescas, yogurt y granola casera.' },
+          ].map(item => (
+            <div class="flex flex-col gap-0.5 py-3 border-b border-cream-alt last:border-0">
+              <span class="font-medium text-charcoal text-sm">{item.name}</span>
+              {item.desc && <span class="text-xs text-muted">{item.desc}</span>}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Pâtisserie -->
+      <section class="mb-16" aria-labelledby="patisserie-title">
+        <div class="flex items-center gap-4 mb-8">
+          <h2 id="patisserie-title" class="text-xl font-serif text-charcoal" style="font-family: 'Playfair Display', Georgia, serif;">
+            Pâtisserie
+          </h2>
+          <div class="flex-1 h-px bg-cream-alt"></div>
+        </div>
+
+        <!-- Petit Four -->
+        <div class="mb-8">
+          <h3 class="text-sm uppercase tracking-widest text-gold font-medium mb-4">Petit Four</h3>
+          <div class="flex flex-col gap-4">
+            {[
+              { name: 'Golden Toffee', desc: 'Tarta base de cacao, crema de almendras, centro de toffee, ganache de chocolate 70% y crocante de maní.' },
+              { name: 'Lemon Pie', desc: 'Base de masa sablée, curd de limón cremoso y merengue aireado.' },
+              { name: 'Amelie', desc: 'Frangipane de pistacho con corazón de frutos rojos, ganache de chocolate blanco y frambuesas frescas.' },
+            ].map(item => (
+              <div class="flex flex-col gap-0.5 py-3 border-b border-cream-alt last:border-0">
+                <span class="font-medium text-charcoal text-sm">{item.name}</span>
+                <span class="text-xs text-muted leading-relaxed">{item.desc}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Porciones -->
+        <div class="mb-8">
+          <h3 class="text-sm uppercase tracking-widest text-gold font-medium mb-4">Porciones de la casa</h3>
+          <div class="flex flex-col gap-4">
+            {[
+              { name: 'Pistacho Fancy', desc: 'Suave cheesecake con base de pistacho, cobertura de frutos rojos y ganache de chocolate blanco.' },
+              { name: 'Chocolate Supreme', desc: 'Bizcocho húmedo de chocolate con nueces, base de dulce de leche y mousse de chocolate intenso, decorado con merengue italiano.' },
+              { name: 'Cheesecake Silvestre', desc: 'Cheesecake cremosa sobre base crocante de galleta, terminado con cobertura de frutos rojos.' },
+              { name: 'Carrot Cake', desc: '' },
+              { name: 'Clementina', desc: 'Mousse de chocolate y mousse de naranja, con gelé cítrico. (Adelanto de carta otoño)' },
+              { name: 'Tarteleta sin TACC', desc: '' },
+            ].map(item => (
+              <div class="flex flex-col gap-0.5 py-3 border-b border-cream-alt last:border-0">
+                <span class="font-medium text-charcoal text-sm">{item.name}</span>
+                {item.desc && <span class="text-xs text-muted leading-relaxed">{item.desc}</span>}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Cookies -->
+        <div class="mb-8">
+          <h3 class="text-sm uppercase tracking-widest text-gold font-medium mb-4">Cookies</h3>
+          <div class="flex flex-col gap-3">
+            {[
+              { name: 'Choco Crunch', desc: 'Cookie con mantequilla de maní, ganache de chocolate negro, toffee y maní caramelizados.' },
+              { name: 'Berry Choco', desc: 'Cookie con gelé de frutos rojos y ganache de chocolate blanco.' },
+              { name: 'Cookie Clásica', desc: '' },
+            ].map(item => (
+              <div class="flex flex-col gap-0.5 py-3 border-b border-cream-alt last:border-0">
+                <span class="font-medium text-charcoal text-sm">{item.name}</span>
+                {item.desc && <span class="text-xs text-muted">{item.desc}</span>}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Viennoiserie -->
+        <div>
+          <h3 class="text-sm uppercase tracking-widest text-gold font-medium mb-4">Viennoiserie &amp; Rolls</h3>
+          <div class="flex flex-col gap-3">
+            {[
+              { name: 'Croissant Clásico', desc: 'El clásico de la patisserie francesa, hecho con auténtica manteca.' },
+              { name: 'Apple Bliss Roll', desc: 'Roll hojaldrado con compota de manzana especiada y canela, terminado con glaseado suave. (Nuevo)' },
+              { name: 'Pain au Chocolat', desc: 'Masa hojaldrada con un corazón de chocolate semiamargo fundente.' },
+              { name: 'Croissant J&Q', desc: 'Croissant hojaldrado y dorado, relleno con jamón y queso.' },
+            ].map(item => (
+              <div class="flex flex-col gap-0.5 py-3 border-b border-cream-alt last:border-0">
+                <span class="font-medium text-charcoal text-sm">{item.name}</span>
+                {item.desc && <span class="text-xs text-muted">{item.desc}</span>}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- Baguette & Tostones -->
+      <section class="mb-16" aria-labelledby="baguette-title">
+        <div class="flex items-center gap-4 mb-8">
+          <h2 id="baguette-title" class="text-xl font-serif text-charcoal" style="font-family: 'Playfair Display', Georgia, serif;">
+            Baguette &amp; Tostones
+          </h2>
+          <div class="flex-1 h-px bg-cream-alt"></div>
+        </div>
+        <div class="flex flex-col gap-4">
+          {[
+            { name: 'Ibérico Royale', desc: 'Pan baguette con jamón ibérico, queso curado, rúcula fresca, cherrys y mayo de la casa.' },
+            { name: 'Avocado Toast', desc: 'Pan de campo vegano con queso crema, huevos revueltos, palta y tomates cherry. Con vinagreta de aceto y gremolata.' },
+            { name: 'Cheese Blue Toast', desc: 'Pan de molde vegano con pasta de queso azul, palta, panceta crocante y tomates cherry.' },
+          ].map(item => (
+            <div class="flex flex-col gap-0.5 py-3 border-b border-cream-alt last:border-0">
+              <span class="font-medium text-charcoal text-sm">{item.name}</span>
+              <span class="text-xs text-muted leading-relaxed">{item.desc}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Back CTA -->
+      <div class="text-center pt-8 border-t border-cream-alt">
+        <a
+          href={import.meta.env.BASE_URL}
+          class="inline-flex items-center gap-2 px-8 py-3 bg-charcoal text-cream font-medium uppercase tracking-widest text-sm rounded-[10px] hover:bg-charcoal/80 transition-colors duration-200"
+        >
+          Volver al inicio
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <FooterSection />
+</BaseLayout>

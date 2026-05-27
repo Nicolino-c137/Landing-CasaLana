@@ -1,0 +1,149 @@
+---
+import { categories } from '../data/menu';
+const BASE = import.meta.env.BASE_URL;
+---
+
+<section id="menu" class="section-padding bg-charcoal">
+  <div class="section-container max-w-screen-xl mx-auto px-6">
+
+    <!-- Header -->
+    <div class="fade-in text-center mb-14 flex flex-col items-center gap-3">
+      <span class="text-xs uppercase tracking-[0.35em] text-primary font-medium" style="margin-bottom: 1.5rem;">
+        Nuestra carta
+      </span>
+      <h2
+        class="heading-lg text-cream"
+        style="font-family: 'Playfair Display', Georgia, serif; margin-bottom 1.5rem;"
+      >
+        Menú
+      </h2>
+      <p class="text-cream/50 max-w-md body-lg" style="margin-bottom: 1.5rem;">
+        Elaborado a diario con ingredientes seleccionados. Consultá disponibilidad de novedades.
+      </p>
+    </div>
+
+    <!-- Tab strip -->
+    <div
+      id="menu-tabs"
+      class="fade-in flex flex-wrap justify-center gap-2 pb-3"
+      style="margin-bottom: 2.5rem;"
+      role="tablist"
+      aria-label="Categorías del menú"
+    >
+      {categories.map((cat, i) => (
+        <button
+          data-tab={cat.id}
+          role="tab"
+          aria-selected={i === 0 ? 'true' : 'false'}
+          aria-controls={`panel-${cat.id}`}
+          class="menu-tab flex-none text-xs uppercase tracking-widest font-medium rounded-[10px] transition-all duration-200 whitespace-nowrap"
+          style="padding: 8px 16px;"
+        >
+          {cat.label}
+        </button>
+      ))}
+    </div>
+
+    <!-- Panels -->
+    {categories.map((cat, i) => (
+      <div
+        id={`panel-${cat.id}`}
+        data-panel={cat.id}
+        role="tabpanel"
+        class={i !== 0 ? 'hidden' : ''}
+      >
+        {cat.note && (
+          <p class="text-xs text-cream/30 uppercase tracking-widest mb-6">{cat.note}</p>
+        )}
+
+        {cat.subcategories ? (
+          /* Con subcategorías */
+          <div class="flex flex-col gap-10">
+            {cat.subcategories.map(sub => (
+              <div>
+                <h3 class="text-[11px] uppercase tracking-[0.25em] text-primary font-medium mb-4 pb-2 border-b border-cream/10">
+                  {sub.label}
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-12">
+                  {sub.items.map(item => (
+                    <div class="flex flex-col border-b border-cream/10" style="gap: 6px; padding-top: 20px; padding-bottom: 20px;">
+                      <div class="flex items-center gap-2">
+                        <span class="font-medium text-cream text-sm">{item.name}</span>
+                        {item.badge && (
+                          <span class="text-[10px] rounded-[20px] bg-gold/20 text-gold font-medium leading-none" style="padding: 3px 3.5px;">{item.badge}</span>
+                        )}
+                      </div>
+                      {item.desc && (
+                        <span class="text-xs text-cream/50 leading-relaxed">{item.desc}</span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          /* Sin subcategorías */
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-12">
+            {cat.items?.map(item => (
+              <div class="flex flex-col border-b border-cream/10" style="gap: 6px; padding-top: 20px; padding-bottom: 20px;">
+                <div class="flex items-center gap-2">
+                  <span class="font-medium text-cream text-sm">{item.name}</span>
+                  {item.badge && (
+                    <span class="text-[10px] rounded-[20px] bg-gold/20 text-gold font-medium leading-none" style="padding: 3px 3.5px;">{item.badge}</span>
+                  )}
+                </div>
+                {item.desc && (
+                  <span class="text-xs text-cream/50 leading-relaxed">{item.desc}</span>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    ))}
+
+    <!-- CTA -->
+    <div class="fade-in text-center" style="margin-top: 48px;">
+      <a href="https://menu.fu.do/casalena" target="_blank" rel="noopener noreferrer" class="text-sm text-[#079EA7] hover:underline opacity-90 font-bold tracking-wide">
+        Ver carta completa →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  #menu-tabs::-webkit-scrollbar { display: none; }
+
+  .menu-tab {
+    border: 1px solid rgba(250, 246, 240, 0.2);
+    color: rgba(250, 246, 240, 0.55);
+  }
+  .menu-tab:hover {
+    border-color: rgba(250, 246, 240, 0.55);
+    color: rgba(250, 246, 240, 0.85);
+  }
+  .menu-tab[aria-selected="true"] {
+    background-color: #FAF6F0;
+    color: #373737;
+    border-color: transparent;
+  }
+</style>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('#menu-tabs [data-tab]');
+  const panels = document.querySelectorAll<HTMLElement>('[data-panel]');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tab;
+
+      tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
+      panels.forEach(p => p.classList.add('hidden'));
+
+      tab.setAttribute('aria-selected', 'true');
+      document.getElementById(`panel-${target}`)?.classList.remove('hidden');
+    });
+  });
+</script>
